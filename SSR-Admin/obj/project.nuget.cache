@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "igiqEDyqmas=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\admin\\Desktop\\mcdev\\mcdev-code\\Mc-Admin-SSR\\SSR-Admin\\SSR-Admin.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\admin\\.nuget\\packages\\microsoft.aspnetcore.app.internal.assets\\10.0.3\\microsoft.aspnetcore.app.internal.assets.10.0.3.nupkg.sha512"
+  ],
+  "logs": []
+}
