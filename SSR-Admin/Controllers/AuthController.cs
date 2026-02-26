@@ -20,4 +20,6 @@ public class AuthController : ControllerBase
             message = $"Login request received for user '{request.Username}'"
         });
     }
+
+    
 }
