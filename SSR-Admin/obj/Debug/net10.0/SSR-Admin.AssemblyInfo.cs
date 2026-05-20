@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SSR-Admin")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+66d354c78b20eb92f2e433c16f3dd545eb81197a")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+176cc8cbef2e576e362fa5be1e9f9b45824ddff8")]
 [assembly: System.Reflection.AssemblyProductAttribute("SSR-Admin")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SSR-Admin")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

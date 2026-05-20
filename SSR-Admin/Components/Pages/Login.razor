@@ -1,59 +1,71 @@
 @page "/login"
 @rendermode InteractiveServer
-@using System.Net.Http.Json
-@using SSR_Admin.Contracts
-@inject IHttpClientFactory HttpClientFactory
-@inject NavigationManager Navigation
+@using Microsoft.AspNetCore.Components
+@using Microsoft.AspNetCore.WebUtilities
+@using SSR_Admin.Configuration
+@inject IConfiguration Configuration
+@inject IWebHostEnvironment Environment
+@inject NavigationManager NavigationManager
 
 <PageTitle>Login</PageTitle>
 
 <h1>Login</h1>
 
-<form>
+<form method="post" action="@LoginAction">
     <div class="mb-3">
         <label for="username" class="form-label">Username</label>
-        <input type="text" class="form-control" id="username" @bind="username" />
+        <input type="text" class="form-control" id="username" name="Username" value="@bootstrap.Username" />
     </div>
     <div class="mb-3">
         <label for="password" class="form-label">Password</label>
-        <input type="password" class="form-control" id="password" @bind="password" />
+        <input type="password" class="form-control" id="password" name="Password" value="@bootstrap.Password" />
     </div>
-    <button type="button" class="btn btn-primary" @onclick="HandleLogin">Login</button>
+    <button type="submit" class="btn btn-primary">Login</button>
 </form>
 
-@if (!string.IsNullOrWhiteSpace(loginResult))
+@if (!string.IsNullOrWhiteSpace(error))
 {
-    <p class="mt-3"><strong>Result:</strong> @loginResult</p>
+    <p class="mt-3 text-danger"><strong>Error:</strong> @error</p>
+}
+
+@if (Environment.IsDevelopment())
+{
+    <p class="mt-3">
+        <strong>Bootstrap admin:</strong>
+        <code>@bootstrap.Username</code>
+        /
+        <code>@bootstrap.Password</code>
+    </p>
 }
 
 @code {
-    private string username = string.Empty;
-    private string password = string.Empty;
-    private string loginResult = string.Empty;
+    [SupplyParameterFromQuery]
+    public string? Error { get; set; }
 
-    private async Task HandleLogin()
+    [SupplyParameterFromQuery]
+    public string? ReturnUrl { get; set; }
+
+    private string LoginAction => string.IsNullOrWhiteSpace(ReturnUrl)
+        ? "/auth/login"
+        : $"/auth/login?returnUrl={Uri.EscapeDataString(ReturnUrl)}";
+
+    private AdminBootstrapOptions bootstrap = new();
+    private string error = string.Empty;
+
+    protected override void OnInitialized()
     {
-        try
+        Configuration.GetSection(AdminBootstrapOptions.SectionName).Bind(bootstrap);
+
+        if (!string.IsNullOrWhiteSpace(Error))
         {
-            var client = HttpClientFactory.CreateClient();
-            client.BaseAddress = new Uri(Navigation.BaseUri);
-
-            var payload = new LoginRequest
-            {
-                Username = username,
-                Password = password
-            };
-
-            var response = await client.PostAsJsonAsync("api/auth/login", payload);
-            var body = await response.Content.ReadAsStringAsync();
-
-            loginResult = response.IsSuccessStatusCode
-                ? body
-                : $"Error {(int)response.StatusCode}: {body}";
+            error = Error;
+            return;
         }
-        catch (Exception ex)
+
+        var uri = NavigationManager.ToAbsoluteUri(NavigationManager.Uri);
+        if (QueryHelpers.ParseQuery(uri.Query).TryGetValue("error", out var errorValue))
         {
-            loginResult = $"Request failed: {ex.Message}";
+            error = errorValue.ToString();
         }
     }
 }
